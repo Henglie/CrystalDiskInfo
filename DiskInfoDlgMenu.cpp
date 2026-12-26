@@ -940,7 +940,7 @@ BOOL CDiskInfoDlg::RegisterStartup()
 		CloseHandle(pi.hThread);
 		CloseHandle(pi.hProcess);
 
-		// Change "StopIfGoingOnBatteries" and "DisallowStartIfOnBatteries"
+		// Change "StopIfGoingOnBatteries", "DisallowStartIfOnBatteries" and "ExecutionTimeLimit"
 		HRESULT hr = S_OK;
 
 		ITaskService *pService = NULL;
@@ -970,6 +970,8 @@ BOOL CDiskInfoDlg::RegisterStartup()
 							pSettings->put_DisallowStartIfOnBatteries(flag);
 							pSettings->put_StopIfGoingOnBatteries(flag);
 							pSettings->put_Priority(5);
+							// PT0S = no time limit; otherwise Task Scheduler stops the task after 72 hours.
+							pSettings->put_ExecutionTimeLimit(_bstr_t(L"PT0S"));
 
 							SAFE_RELEASE(pRegisteredTask);
 							hr = pRootFolder->RegisterTaskDefinition(
